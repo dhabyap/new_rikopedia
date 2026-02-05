@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edukasi Trading & Investasi Saham - Rikopedia">
+    <title>Education - Rikopedia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .education-hero {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+        
+        .learning-paths {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .learning-card {
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .learning-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+        
+        .learning-card:hover::before {
+            transform: scale(1);
+        }
+        
+        .learning-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--color-accent-primary);
+        }
+        
+        .learning-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: wiggle 3s infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+        
+        .learning-card:nth-child(1) .learning-icon { animation-delay: 0s; }
+        .learning-card:nth-child(2) .learning-icon { animation-delay: 0.3s; }
+        .learning-card:nth-child(3) .learning-icon { animation-delay: 0.6s; }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-bg-tertiary);
+            border-radius: 10px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            border-radius: 10px;
+            animation: progress 2s ease-in-out;
+        }
+        
+        @keyframes progress {
+            from { width: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">Riko<span>pedia</span></a>
+            
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+                    <li><a href="education.html" class="nav-link">Education</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="admin.html" class="nav-link">Admin</a></li>
+                </ul>
+                
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Cari artikel...">
+                    <span>🔍</span>
+                </div>
+            </nav>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="education-hero">
+        <div class="container">
+            <h1>🎓 Edukasi Trading & Investasi</h1>
+            <p style="font-size: 1.25rem; opacity: 0.95;">Belajar dari dasar hingga mahir dalam investasi saham</p>
+        </div>
+    </section>
+
+    <!-- LEARNING PATHS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Jalur Pembelajaran</h2>
+                <p class="section-subtitle">Pilih level sesuai pengalaman Anda</p>
+            </div>
+            
+            <div class="learning-paths">
+                <div class="learning-card">
+                    <span class="learning-icon">🌱</span>
+                    <h3>Pemula</h3>
+                    <p>Dasar-dasar investasi saham, cara membuka rekening, dan memahami pasar modal</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                    <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.5rem;">12 Artikel • 3 jam</p>
+                </div>
+                
+                <div class="learning-card">
+                    <span class="learning-icon">📚</span>
+                    <h3>Menengah</h3>
+                    <p>Technical analysis, fundamental analysis, dan strategi trading yang efektif</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.5rem;">24 Artikel • 8 jam</p>
+                </div>
+                
+                <div class="learning-card">
+                    <span class="learning-icon">🚀</span>
+                    <h3>Lanjutan</h3>
+                    <p>Portfolio management, risk management, dan psikologi trading profesional</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 90%"></div>
+                    </div>
+                    <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.5rem;">18 Artikel • 6 jam</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="index.html#education" class="btn btn-primary">Mulai Belajar Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="disclaimer">
+                <strong>⚠️ Disclaimer:</strong> Seluruh konten di Rikopedia adalah untuk tujuan edukasi dan informasi saja. Bukan merupakan rekomendasi jual/beli saham. Keputusan investasi sepenuhnya adalah tanggung jawab Anda.
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rikopedia. All rights reserved. Made with 📊 for Indonesian investors.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

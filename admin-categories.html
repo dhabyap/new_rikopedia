@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manajemen Kategori - Rikopedia Admin">
+    <title>Kategori - Rikopedia Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --admin-sidebar-width: 260px;
+            --admin-header-height: 70px;
+            --color-admin-bg: #f8fafc;
+            --color-admin-sidebar: #1e293b;
+        }
+
+        body { background-color: var(--color-admin-bg); margin: 0; display: flex; min-height: 100vh; }
+
+        .admin-sidebar {
+            width: var(--admin-sidebar-width); background: var(--color-admin-sidebar); color: white;
+            position: fixed; height: 100vh; left: 0; top: 0; z-index: 1000;
+        }
+
+        .admin-logo-section { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: center; }
+        .admin-logo { font-size: 1.5rem; font-weight: 800; color: white; text-decoration: none; }
+        .admin-logo span { color: var(--color-accent-primary); }
+
+        .admin-sidebar-nav { padding: 1.5rem 0.5rem; }
+        .admin-sidebar-nav ul { list-style: none; padding: 0; }
+        .admin-sidebar-nav li { margin-bottom: 0.5rem; }
+        .admin-sidebar-nav a {
+            color: #cbd5e1; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem;
+            border-radius: var(--radius-md); transition: all 0.3s ease; text-decoration: none;
+        }
+        .admin-sidebar-nav a:hover, .admin-sidebar-nav a.active { background: var(--color-accent-primary); color: white; }
+
+        .admin-layout { flex: 1; margin-left: var(--admin-sidebar-width); display: flex; flex-direction: column; }
+        .admin-top-nav {
+            height: var(--admin-header-height); background: white; border-bottom: 1px solid var(--color-border);
+            display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; position: sticky; top: 0; z-index: 999;
+        }
+
+        .admin-content { padding: 2rem; max-width: 900px; margin: 0 auto; width: 100%; }
+
+        .category-add-card {
+            background: white; padding: 1.5rem; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm); border: 1px solid var(--color-border); margin-bottom: 2rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-item {
+            background: white; padding: 1.5rem; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm); border: 1px solid var(--color-border);
+            text-align: center; position: relative;
+        }
+
+        .category-item h3 { margin: 0.5rem 0; font-size: 1.125rem; }
+        .category-count { font-size: 0.875rem; color: #64748b; }
+
+        .category-delete {
+            position: absolute; top: 0.5rem; right: 0.5rem;
+            background: none; border: none; cursor: pointer; color: #cbd5e1; transition: color 0.2s;
+        }
+        .category-delete:hover { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <aside class="admin-sidebar">
+        <div class="admin-logo-section">
+            <a href="index.html" class="admin-logo">Riko<span>pedia</span></a>
+        </div>
+        <nav class="admin-sidebar-nav">
+            <ul>
+                <li><a href="admin.html"><span class="sidebar-icon">📊</span> Dashboard</a></li>
+                <li><a href="admin-articles.html"><span class="sidebar-icon">📝</span> Artikel</a></li>
+                <li><a href="admin-add-blog.html"><span class="sidebar-icon">➕</span> Tambah Blog</a></li>
+                <li><a href="admin-categories.html" class="active"><span class="sidebar-icon">📁</span> Kategori</a></li>
+                <li><a href="admin-comments.html"><span class="sidebar-icon">💬</span> Komentar</a></li>
+                <li><a href="admin-settings.html"><span class="sidebar-icon">🛠️</span> Pengaturan</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="admin-layout">
+        <header class="admin-top-nav">
+            <a href="index.html" style="color: #64748b; text-decoration: none; font-weight: 600;">← Back to Site</a>
+            <span>Kategori Konten</span>
+        </header>
+
+        <main class="admin-content">
+            <div style="margin-bottom: 2rem;">
+                <h1 style="margin: 0; font-size: 1.875rem;">Kelola Kategori</h1>
+                <p style="color: #64748b; margin-top: 0.25rem;">Tambahkan atau hapus kategori artikel blog.</p>
+            </div>
+
+            <div class="category-add-card">
+                <h3 style="margin-top: 0;">Tambah Baru</h3>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" class="btn-secondary" style="flex: 1; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-md);" placeholder="Nama Kategori Baru...">
+                    <button class="btn btn-primary">Tambah</button>
+                </div>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-item">
+                    <button class="category-delete">🗑️</button>
+                    <h3>📈 Market Update</h3>
+                    <span class="category-count">15 Artikel</span>
+                </div>
+                <div class="category-item">
+                    <button class="category-delete">🗑️</button>
+                    <h3>📉 Technical</h3>
+                    <span class="category-count">12 Artikel</span>
+                </div>
+                <div class="category-item">
+                    <button class="category-delete">🗑️</button>
+                    <h3>💰 Fundamental</h3>
+                    <span class="category-count">10 Artikel</span>
+                </div>
+                <div class="category-item">
+                    <button class="category-delete">🗑️</button>
+                    <h3>🎓 Edukasi</h3>
+                    <span class="category-count">11 Artikel</span>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

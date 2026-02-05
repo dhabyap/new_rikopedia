@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tambah Artikel - Rikopedia Admin">
+    <title>Tambah Artikel - Rikopedia Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --admin-sidebar-width: 260px;
+            --admin-header-height: 70px;
+            --color-admin-bg: #f8fafc;
+            --color-admin-sidebar: #1e293b;
+        }
+
+        body {
+            background-color: var(--color-admin-bg);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR (REPEATED) */
+        .admin-sidebar {
+            width: var(--admin-sidebar-width);
+            background: var(--color-admin-sidebar);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .admin-logo-section {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .admin-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .admin-logo span { color: var(--color-accent-primary); }
+
+        .admin-sidebar-nav {
+            flex: 1;
+            padding: 1.5rem 0.5rem;
+        }
+
+        .admin-sidebar-nav ul { list-style: none; padding: 0; }
+        .admin-sidebar-nav li { margin-bottom: 0.5rem; }
+
+        .admin-sidebar-nav a {
+            color: #cbd5e1;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .admin-sidebar-nav a:hover, .admin-sidebar-nav a.active {
+            background: var(--color-accent-primary);
+            color: white;
+        }
+
+        .sidebar-icon { font-size: 1.25rem; }
+
+        /* LAYOUT */
+        .admin-layout {
+            flex: 1;
+            margin-left: var(--admin-sidebar-width);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-top-nav {
+            height: var(--admin-header-height);
+            background: white;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .admin-top-nav-left { display: flex; align-items: center; gap: 1rem; }
+        .admin-top-nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+        .back-to-site {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--color-accent-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* FORM */
+        .admin-content {
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .form-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea.form-control { min-height: 250px; resize: vertical; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .image-preview-box {
+            width: 100%;
+            height: 200px;
+            background: #f8fafc;
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1rem;
+            color: #64748b;
+        }
+
+        .form-footer {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <aside class="admin-sidebar">
+        <div class="admin-logo-section">
+            <a href="index.html" class="admin-logo">Riko<span>pedia</span></a>
+        </div>
+        <nav class="admin-sidebar-nav">
+            <ul>
+                <li><a href="admin.html"><span class="sidebar-icon">📊</span> Dashboard</a></li>
+                <li><a href="admin-articles.html"><span class="sidebar-icon">📝</span> Artikel</a></li>
+                <li><a href="admin-add-blog.html" class="active"><span class="sidebar-icon">➕</span> Tambah Blog</a></li>
+                <li><a href="admin-categories.html"><span class="sidebar-icon">📁</span> Kategori</a></li>
+                <li><a href="admin-comments.html"><span class="sidebar-icon">💬</span> Komentar</a></li>
+                <li><a href="admin-settings.html"><span class="sidebar-icon">🛠️</span> Pengaturan</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="admin-layout">
+        <header class="admin-top-nav">
+            <div class="admin-top-nav-left">
+                <a href="index.html" class="back-to-site">← Back to Site</a>
+            </div>
+            <div class="admin-top-nav-right">
+                <div class="user-profile">
+                    <span>Admin Rikopedia</span>
+                    <div class="user-avatar">RS</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            <div style="margin-bottom: 2rem;">
+                <h1 style="margin: 0; font-size: 1.875rem;">Tambah Artikel Baru</h1>
+                <p style="color: #64748b; margin-top: 0.25rem;">Tulis dan publikasikan analisis pasar saham terbaru Anda.</p>
+            </div>
+
+            <div class="form-container">
+                <form id="addBlogForm">
+                    <div class="form-group">
+                        <label class="form-label">Judul Artikel</label>
+                        <input type="text" class="form-control" placeholder="Masukkan judul artikel yang menarik...">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Kategori</label>
+                            <select class="form-control">
+                                <option>Market Update</option>
+                                <option>Technical Analysis</option>
+                                <option>Fundamental Analysis</option>
+                                <option>Edukasi</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Penulis</label>
+                            <input type="text" class="form-control" value="Riko Saputra" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ringkasan (Excerpt)</label>
+                        <input type="text" class="form-control" placeholder="Teks singkat yang muncul di kartu artikel...">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">URL Gambar Utama</label>
+                        <input type="text" class="form-control" placeholder="Masukkan URL gambar (Unsplash recommended)">
+                        <div class="image-preview-box">
+                            🖼️ Image Preview
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Konten Utama</label>
+                        <textarea class="form-control" placeholder="Tulis analisis lengkap Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="form-footer">
+                        <button type="button" class="btn btn-secondary">Batal</button>
+                        <button type="submit" class="btn btn-primary" onclick="alert('Berhasil!'); window.location.href='admin-articles.html'; return false;">Publikasikan Sekarang</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

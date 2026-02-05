@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rikopedia - Analisis Pasar Saham Indonesia, Riset Investasi, dan Edukasi Trading untuk Investor Retail">
+    <meta name="keywords" content="saham indonesia, analisis saham, IHSG, bursa efek indonesia, investasi, trading, technical analysis, fundamental analysis">
+    <title>Rikopedia - Analisis & Riset Pasar Saham Indonesia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">Riko<span>pedia</span></a>
+            
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+                    <li><a href="education.html" class="nav-link">Education</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="admin.html" class="nav-link">Admin</a></li>
+                </ul>
+                
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Cari artikel..." id="searchInput">
+                    <span>🔍</span>
+                </div>
+            </nav>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Riset & Analisis Pasar Saham Indonesia</h1>
+            <p class="hero-tagline">
+                Data-driven insights untuk investor retail. Analisis teknikal, fundamental, dan edukasi trading yang kredibel dan mudah dipahami.
+            </p>
+            <div class="hero-cta">
+                <a href="#featured" class="btn btn-primary">Baca Analisis Terbaru</a>
+                <a href="#" class="btn btn-secondary">Bergabung dengan Komunitas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED ARTICLES -->
+    <section class="section" id="featured">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Artikel Unggulan</h2>
+                <p class="section-subtitle">Analisis mendalam pilihan editor</p>
+            </div>
+            
+            <div class="featured-grid">
+                <article class="article-card" data-category="market" onclick="window.location.href='article-ihsg.html'" style="cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1611974715853-2b8ef9898459?auto=format&fit=crop&q=80&w=800" alt="IHSG Analysis" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 5 Februari 2026</span>
+                            <span>•</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3 class="article-title">IHSG Menembus 7,500: Analisis Momentum Bullish Q1 2026</h3>
+                        <p class="article-excerpt">
+                            Indeks Harga Saham Gabungan (IHSG) berhasil menembus level psikologis 7,500 dengan volume trading yang meningkat signifikan. Analisis teknikal menunjukkan potensi kelanjutan tren bullish hingga level 7,800.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-market">Market Update</span>
+                            <span class="tag tag-technical">Technical</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="article-card" data-category="fundamental" onclick="window.location.href='article-banking.html'" style="cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?auto=format&fit=crop&q=80&w=800" alt="Banking Sector" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 4 Februari 2026</span>
+                            <span>•</span>
+                            <span>8 min read</span>
+                        </div>
+                        <h3 class="article-title">Sektor Perbankan: 3 Saham Blue Chip dengan Valuasi Menarik</h3>
+                        <p class="article-excerpt">
+                            Analisis fundamental terhadap saham-saham perbankan besar di Indonesia. Perbandingan PBV, ROE, dan NPL ratio untuk menemukan value investing opportunities di sektor finansial.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-fundamental">Fundamental</span>
+                            <span class="tag tag-market">Banking</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORY FILTERS -->
+    <section class="section-sm" id="analysis">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Analisis Terbaru</h2>
+                <p class="section-subtitle">Filter berdasarkan kategori</p>
+            </div>
+            
+            <div class="category-filters">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="market">Market Update</button>
+                <button class="filter-btn" data-filter="technical">Technical Analysis</button>
+                <button class="filter-btn" data-filter="fundamental">Fundamental Analysis</button>
+                <button class="filter-btn" data-filter="education">Education</button>
+            </div>
+            
+            <!-- ARTICLE GRID -->
+            <div class="article-grid" id="articleGrid">
+                <!-- Article 1 -->
+                <article class="article-card" data-category="technical">
+                    <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&q=80&w=800" alt="Technical Analysis" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 3 Februari 2026</span>
+                            <span>•</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h3 class="article-title">Mengenal Pola Cup and Handle: Strategi Entry yang Tepat</h3>
+                        <p class="article-excerpt">
+                            Pola cup and handle adalah salah satu continuation pattern paling reliable dalam technical analysis. Pelajari cara mengidentifikasi dan memanfaatkan pola ini untuk timing entry yang optimal.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-technical">Technical</span>
+                            <span class="tag tag-education">Education</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article 2 -->
+                <article class="article-card" data-category="market">
+                    <img src="https://images.unsplash.com/photo-1518544801976-3e159e50e5bb?auto=format&fit=crop&q=80&w=800" alt="Commodity Analysis" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 2 Februari 2026</span>
+                            <span>•</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3 class="article-title">Sektor Komoditas Menguat: Peluang di Saham Tambang</h3>
+                        <p class="article-excerpt">
+                            Kenaikan harga komoditas global memberikan sentimen positif untuk saham-saham pertambangan Indonesia. Review performa sektor dan rekomendasi saham pilihan.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-market">Market Update</span>
+                            <span class="tag tag-fundamental">Fundamental</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article 3 -->
+                <article class="article-card" data-category="education">
+                    <img src="https://images.unsplash.com/photo-1454165833767-027421712078?auto=format&fit=crop&q=80&w=800" alt="Risk Management" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 1 Februari 2026</span>
+                            <span>•</span>
+                            <span>7 min read</span>
+                        </div>
+                        <h3 class="article-title">Risk Management 101: Aturan 2% dan Position Sizing</h3>
+                        <p class="article-excerpt">
+                            Panduan lengkap mengelola risiko dalam trading saham. Pelajari konsep risk-reward ratio, position sizing, dan strategi cut loss yang efektif untuk melindungi modal Anda.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-education">Education</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article 4 -->
+                <article class="article-card" data-category="fundamental">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="Fundamental Analysis" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 31 Januari 2026</span>
+                            <span>•</span>
+                            <span>9 min read</span>
+                        </div>
+                        <h3 class="article-title">Cara Membaca Laporan Keuangan untuk Pemula</h3>
+                        <p class="article-excerpt">
+                            Laporan keuangan adalah jantung dari fundamental analysis. Panduan step-by-step membaca balance sheet, income statement, dan cash flow statement untuk evaluasi kesehatan perusahaan.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-fundamental">Fundamental</span>
+                            <span class="tag tag-education">Education</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article 5 -->
+                <article class="article-card" data-category="technical">
+                    <img src="https://images.unsplash.com/photo-1611974715853-2b8ef9898459?auto=format&fit=crop&q=80&w=800" alt="RSI Analysis" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 30 Januari 2026</span>
+                            <span>•</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3 class="article-title">Menggunakan RSI untuk Identifikasi Overbought/Oversold</h3>
+                        <p class="article-excerpt">
+                            Relative Strength Index (RSI) adalah indikator momentum yang powerful. Pelajari cara menggunakan RSI untuk timing entry dan exit, serta menghindari false signal.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-technical">Technical</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article 6 -->
+                <article class="article-card" data-category="market">
+                    <img src="https://images.unsplash.com/photo-1551288049-bbbda5366392?auto=format&fit=crop&q=80&w=800" alt="Foreign Investment" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 29 Januari 2026</span>
+                            <span>•</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h3 class="article-title">Analisis Arus Modal Asing di Pasar Saham Indonesia</h3>
+                        <p class="article-excerpt">
+                            Foreign flow menjadi salah satu indikator sentimen pasar. Review data net foreign buy/sell dan dampaknya terhadap pergerakan IHSG dalam 3 bulan terakhir.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-market">Market Update</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article 7 -->
+                <article class="article-card" data-category="fundamental">
+                    <img src="https://images.unsplash.com/photo-1579621970795-87faff2f9ec5?auto=format&fit=crop&q=80&w=800" alt="Dividend Analysis" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 28 Januari 2026</span>
+                            <span>•</span>
+                            <span>7 min read</span>
+                        </div>
+                        <h3 class="article-title">10 Saham Dividend Yield Tertinggi di BEI 2026</h3>
+                        <p class="article-excerpt">
+                            Investasi dividen adalah strategi passive income yang menarik. Daftar saham dengan dividend yield konsisten dan analisis sustainability dividend payout ratio.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-fundamental">Fundamental</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article 8 -->
+                <article class="article-card" data-category="education">
+                    <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&q=80&w=800" alt="Psychology" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 27 Januari 2026</span>
+                            <span>•</span>
+                            <span>8 min read</span>
+                        </div>
+                        <h3 class="article-title">Psikologi Trading: Mengatasi FOMO dan Revenge Trading</h3>
+                        <p class="article-excerpt">
+                            Aspek psikologi sering diabaikan padahal sangat krusial untuk kesuksesan trading. Strategi mengelola emosi, disiplin eksekusi trading plan, dan membangun mental yang kuat.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-education">Education</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article 9 -->
+                <article class="article-card" data-category="technical">
+                    <img src="https://images.unsplash.com/photo-1611974715853-2b8ef9898459?auto=format&fit=crop&q=80&w=800" alt="Support Resistance" class="article-thumbnail">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">📅 26 Januari 2026</span>
+                            <span>•</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h3 class="article-title">Menentukan Support dan Resistance yang Akurat</h3>
+                        <p class="article-excerpt">
+                            Support dan resistance adalah fondasi technical analysis. Teknik menggambar level S/R menggunakan swing high/low, volume profile, dan Fibonacci retracement.
+                        </p>
+                        <div class="article-tags">
+                            <span class="tag tag-technical">Technical</span>
+                            <span class="tag tag-education">Education</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="disclaimer">
+                <strong>⚠️ Disclaimer:</strong> Seluruh konten di Rikopedia adalah untuk tujuan edukasi dan informasi saja. Bukan merupakan rekomendasi jual/beli saham. Keputusan investasi sepenuhnya adalah tanggung jawab Anda. Selalu lakukan riset mandiri dan konsultasikan dengan profesional sebelum berinvestasi. Investasi saham mengandung risiko.
+            </div>
+            
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Tentang Rikopedia</h4>
+                    <p>Platform analisis dan edukasi pasar saham Indonesia yang fokus pada data-driven insights untuk investor retail.</p>
+                    <div class="social-links">
+                        <a href="https://twitter.com" target="_blank" class="social-link" title="Twitter">🐦</a>
+                        <a href="https://linkedin.com" target="_blank" class="social-link" title="LinkedIn">💼</a>
+                        <a href="https://telegram.org" target="_blank" class="social-link" title="Telegram">✈️</a>
+                        <a href="https://youtube.com" target="_blank" class="social-link" title="YouTube">📺</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kategori</h4>
+                    <ul class="footer-links">
+                        <li><a href="analysis.html">Market Update</a></li>
+                        <li><a href="analysis.html">Technical Analysis</a></li>
+                        <li><a href="analysis.html">Fundamental Analysis</a></li>
+                        <li><a href="education.html">Education</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="education.html">Panduan Pemula</a></li>
+                        <li><a href="education.html">Glossary</a></li>
+                        <li><a href="education.html">Tools & Calculator</a></li>
+                        <li><a href="index.html#featured">Watchlist</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Privacy Policy</a></li>
+                        <li><a href="about.html">Terms of Service</a></li>
+                        <li><a href="about.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rikopedia. All rights reserved. Made with 📊 for Indonesian investors.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

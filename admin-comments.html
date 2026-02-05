@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Moderasi Komentar - Rikopedia Admin">
+    <title>Komentar - Rikopedia Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --admin-sidebar-width: 260px;
+            --admin-header-height: 70px;
+            --color-admin-bg: #f8fafc;
+            --color-admin-sidebar: #1e293b;
+        }
+
+        body { background-color: var(--color-admin-bg); margin: 0; display: flex; min-height: 100vh; }
+
+        .admin-sidebar {
+            width: var(--admin-sidebar-width); background: var(--color-admin-sidebar); color: white;
+            position: fixed; height: 100vh; left: 0; top: 0; z-index: 1000;
+        }
+
+        .admin-logo-section { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: center; }
+        .admin-logo { font-size: 1.5rem; font-weight: 800; color: white; text-decoration: none; }
+        .admin-logo span { color: var(--color-accent-primary); }
+
+        .admin-sidebar-nav { padding: 1.5rem 0.5rem; }
+        .admin-sidebar-nav ul { list-style: none; padding: 0; }
+        .admin-sidebar-nav li { margin-bottom: 0.5rem; }
+        .admin-sidebar-nav a {
+            color: #cbd5e1; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem;
+            border-radius: var(--radius-md); transition: all 0.3s ease; text-decoration: none;
+        }
+        .admin-sidebar-nav a:hover, .admin-sidebar-nav a.active { background: var(--color-accent-primary); color: white; }
+
+        .admin-layout { flex: 1; margin-left: var(--admin-sidebar-width); display: flex; flex-direction: column; }
+        .admin-top-nav {
+            height: var(--admin-header-height); background: white; border-bottom: 1px solid var(--color-border);
+            display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; position: sticky; top: 0; z-index: 999;
+        }
+
+        .admin-content { padding: 2rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+        .comment-item {
+            background: white; padding: 1.5rem; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm); border: 1px solid var(--color-border); margin-bottom: 1rem;
+            display: flex; gap: 1rem;
+        }
+
+        .comment-avatar {
+            width: 48px; height: 48px; border-radius: 50%; background: #e2e8f0;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+
+        .comment-body { flex: 1; }
+        .comment-meta { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .comment-author { font-weight: 700; color: #1e293b; }
+        .comment-date { font-size: 0.875rem; color: #64748b; }
+        .comment-article { font-size: 0.875rem; color: var(--color-accent-primary); margin-bottom: 0.5rem; display: block; }
+        .comment-text { color: #334155; line-height: 1.5; }
+
+        .comment-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+        .action-link { font-size: 0.875rem; color: #64748b; text-decoration: none; cursor: pointer; }
+        .action-link:hover { text-decoration: underline; }
+        .action-approve { color: #10b981; }
+        .action-delete { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <aside class="admin-sidebar">
+        <div class="admin-logo-section">
+            <a href="index.html" class="admin-logo">Riko<span>pedia</span></a>
+        </div>
+        <nav class="admin-sidebar-nav">
+            <ul>
+                <li><a href="admin.html"><span class="sidebar-icon">📊</span> Dashboard</a></li>
+                <li><a href="admin-articles.html"><span class="sidebar-icon">📝</span> Artikel</a></li>
+                <li><a href="admin-add-blog.html"><span class="sidebar-icon">➕</span> Tambah Blog</a></li>
+                <li><a href="admin-categories.html"><span class="sidebar-icon">📁</span> Kategori</a></li>
+                <li><a href="admin-comments.html" class="active"><span class="sidebar-icon">💬</span> Komentar</a></li>
+                <li><a href="admin-settings.html"><span class="sidebar-icon">🛠️</span> Pengaturan</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="admin-layout">
+        <header class="admin-top-nav">
+            <a href="index.html" style="color: #64748b; text-decoration: none; font-weight: 600;">← Back to Site</a>
+            <span>Moderasi Komentar</span>
+        </header>
+
+        <main class="admin-content">
+            <div style="margin-bottom: 2rem;">
+                <h1 style="margin: 0; font-size: 1.875rem;">Komentar Terbaru</h1>
+                <p style="color: #64748b; margin-top: 0.25rem;">Moderasi interaksi pembaca di artikel Anda.</p>
+            </div>
+
+            <div class="comment-item">
+                <div class="comment-avatar">👤</div>
+                <div class="comment-body">
+                    <div class="comment-meta">
+                        <span class="comment-author">Dwi Nugroho</span>
+                        <span class="comment-date">2 jam yang lalu</span>
+                    </div>
+                    <span class="comment-article">On: IHSG Menembus 7,500: Analisis Bullish</span>
+                    <p class="comment-text">Analisis yang sangat tajam! Apakah menurut Anda sektor properti juga akan ikut naik dengan momentum IHSG ini?</p>
+                    <div class="comment-actions">
+                        <span class="action-link action-approve">✅ Setujui</span>
+                        <span class="action-link">✍️ Balas</span>
+                        <span class="action-link action-delete">🗑️ Hapus</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comment-item">
+                <div class="comment-avatar">👤</div>
+                <div class="comment-body">
+                    <div class="comment-meta">
+                        <span class="comment-author">Ani Wijaya</span>
+                        <span class="comment-date">5 jam yang lalu</span>
+                    </div>
+                    <span class="comment-article">On: 10 Saham Dividend Yield Tertinggi</span>
+                    <p class="comment-text">Sangat membantu untuk investor jangka panjang seperti saya. Terima kasih Rikopedia!</p>
+                    <div class="comment-actions">
+                        <span class="action-link action-approve">✅ Setujui</span>
+                        <span class="action-link">✍️ Balas</span>
+                        <span class="action-link action-delete">🗑️ Hapus</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

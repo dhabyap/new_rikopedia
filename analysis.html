@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Analisis Saham Terbaru - Rikopedia">
+    <title>Analysis - Rikopedia</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .analysis-hero {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+        
+        .analysis-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .category-box {
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .category-box:hover {
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-accent-primary);
+        }
+        
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .category-box:nth-child(2) .category-icon {
+            animation-delay: 0.2s;
+        }
+        
+        .category-box:nth-child(3) .category-icon {
+            animation-delay: 0.4s;
+        }
+        
+        .category-box:nth-child(4) .category-icon {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">Riko<span>pedia</span></a>
+            
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+                    <li><a href="education.html" class="nav-link">Education</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="admin.html" class="nav-link">Admin</a></li>
+                </ul>
+                
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Cari artikel...">
+                    <span>🔍</span>
+                </div>
+            </nav>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="analysis-hero">
+        <div class="container">
+            <h1>📊 Analisis Pasar Saham</h1>
+            <p style="font-size: 1.25rem; opacity: 0.95;">Riset mendalam untuk keputusan investasi yang lebih baik</p>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+        <div class="container">
+            <div class="analysis-categories">
+                <div class="category-box">
+                    <span class="category-icon">📈</span>
+                    <h3>Market Update</h3>
+                    <p>Berita dan pergerakan pasar terkini, analisis IHSG, dan sentimen pasar</p>
+                </div>
+                
+                <div class="category-box">
+                    <span class="category-icon">📉</span>
+                    <h3>Technical Analysis</h3>
+                    <p>Chart patterns, indikator teknikal, dan strategi entry/exit timing</p>
+                </div>
+                
+                <div class="category-box">
+                    <span class="category-icon">💰</span>
+                    <h3>Fundamental Analysis</h3>
+                    <p>Laporan keuangan, valuasi, dan analisis kesehatan perusahaan</p>
+                </div>
+                
+                <div class="category-box">
+                    <span class="category-icon">🎯</span>
+                    <h3>Sector Analysis</h3>
+                    <p>Review performa sektor dan rekomendasi saham pilihan</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="index.html#analysis" class="btn btn-primary">Lihat Semua Artikel</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="disclaimer">
+                <strong>⚠️ Disclaimer:</strong> Seluruh konten di Rikopedia adalah untuk tujuan edukasi dan informasi saja. Bukan merupakan rekomendasi jual/beli saham. Keputusan investasi sepenuhnya adalah tanggung jawab Anda.
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rikopedia. All rights reserved. Made with 📊 for Indonesian investors.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
