@@ -68,7 +68,7 @@
     </style>
 </head>
 <body>
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-logo-section">
             <a href="index.html" class="admin-logo">Riko<span>pedia</span></a>
         </div>
@@ -86,7 +86,10 @@
 
     <div class="admin-layout">
         <header class="admin-top-nav">
-            <a href="index.html" style="color: #64748b; text-decoration: none; font-weight: 600;">← Back to Site</a>
+            <div class="admin-top-nav-left">
+                <button class="btn-mobile-toggle" id="sidebarToggle">☰</button>
+                <a href="index.html" style="color: #64748b; text-decoration: none; font-weight: 600;">← Back to Site</a>
+            </div>
             <span>Moderasi Komentar</span>
         </header>
 
@@ -131,5 +134,23 @@
             </div>
         </main>
     </div>
+    <script>
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const body = document.body;
+
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                body.classList.toggle('sidebar-open');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (body.classList.contains('sidebar-open') && 
+                !e.target.closest('#adminSidebar') && 
+                !e.target.closest('#sidebarToggle')) {
+                body.classList.remove('sidebar-open');
+            }
+        });
+    </script>
 </body>
 </html>

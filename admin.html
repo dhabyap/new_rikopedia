@@ -288,6 +288,7 @@
         <!-- TOP NAV -->
         <header class="admin-top-nav">
             <div class="admin-top-nav-left">
+                <button class="btn-mobile-toggle" id="sidebarToggle">☰</button>
                 <a href="index.html" class="back-to-site">← Back to Site</a>
             </div>
             <div class="admin-top-nav-right">
@@ -404,5 +405,24 @@
             &copy; 2026 Rikopedia Admin Panel. Built with 📊 for retail investors.
         </footer>
     </div>
+    <script>
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const body = document.body;
+
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                body.classList.toggle('sidebar-open');
+            });
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (body.classList.contains('sidebar-open') && 
+                !e.target.closest('#adminSidebar') && 
+                !e.target.closest('#sidebarToggle')) {
+                body.classList.remove('sidebar-open');
+            }
+        });
+    </script>
 </body>
 </html>
